@@ -13,12 +13,12 @@ To check a row, run `git rev-parse <hash>^{tree}` on the old and the new hash; b
 | PR #237 head (`fix/validate-genesis-at-init`) | `53d4568eca29a3c7cfbd0c9beeaa9bf957d0b973` | `afaa17c7d150e6cae41e6700b73b746f6751575d` | `3e625dfc18c8cdb5b2b54966408caca83991f90b` |
 | PR #238 head (`fix/module-accounts-at-genesis`) | `a56a08abe46a56e0f2bc783f483c34eea2bcf0ef` | `a448d0355c5c5c4d883da44c1c0ecddaac9a605d` | `ba82f80e38ff967e85b3fbf5d22ccace9b4a359a` |
 | PR #239 head (`fix/free-claim-fee-fields`) | `d29bac079574a2e850862b889f4365da6cdebc08` | `e4658b1ee9703df8e5d610dc26d86ec1532236b2` | `e9fb3a79387f9b9cf7e55b2ebef4729742478467` |
-| PR #240 head (`fix/nested-claims`) | `e4d3537e57fe25e817320d89f5e99041c876f7c6` | `d124f1becc1449e35c96eb3bbe96567544f7fd39` | `92fb00662c46eb45a0c938c1430d258daa30a4d3` |
+| PR #240 head (`fix/nested-claims`) | `57ecaec131ddc5a01a44c9a9e7a3d6d9d9e4d6ef` | `daa4cfe97bc1151c7052291ac26155eb08298764` | `88e32d44955bf3607afa966a7e13af0f906c1594` |
 | PR #241 head (`fix/memo-claim-sighash`) | `b5aca92dd2e4b6de6a897e605ccebccc74c7ba48` | `f9e9be28e887268a3f7ee67404902e0469853a51` | `2e8f558074d5644c992f8cf55c4b60086fbf9cd5` |
 | PR #242 head (`fix/canonical-utxo-txids`) | `4b4da36a8efbe8e1d36598847aaa3543e1148daa` | `f2d0da047c179b0353e2ca52ee01ff5038a48cd4` | `86bdf4cedf37afcf991a94abf33de854a2c80287` |
 | PR #243 head (`fix/enabled-sign-modes`) | `46d0d25ba154b8a527f65eac78e85485ee772852` | `7cc2c2c4720b115e4ca1e900754f7ebaaa76f123` | `6649dfea2ccde64a145792bb2da6ad5164615c8c` |
 | PR #244 head (`fix/claim-event-broadcaster`) | `ef52ec800aabf1f706bb2cb5a911888d3fd0aa8f` | `b63d1db73367d09928f054000ea6a319f9476ff0` | `edce728684f17bb9ba69dc4bb300ede3c48a2261` |
-| PR #245 head (`fix/genesis-utxos-or-snapshot`) | `207682fc73f6262681de6c642a12395a8650df79` | `0bdacfdf5daf4d64ed1ba37f947cec9a44fad419` | `c215d13f0b1d5022c9e1a798693350ff4ce7bc88` |
+| PR #245 head (`fix/genesis-utxos-or-snapshot`) | `e557a390bd32b745669169e959be82f57aa877ba` | `49e5b588904023f3db80b595567247ea78d9db9b` | `38291611e7e17caa8a8973019553ce9771935de9` |
 | PR #246 head (`fix/validator-key-types-guard`) | `7f7bb4436f27683a6497b676ad39cabe731a2ea5` | `3572f277fd5f01ea46c90c98bdb54c3d284f32ed` | `105cc61f1d4d94696abfc42c58bc036827bc5ea7` |
 | PR #247 head (`fix/cli-ml-dsa-keys-only`) | `237a3994c5da989beaeea760b773efefbf22b5ea` | `93c0288a984cdd889d33f3567048b53fdb3e9738` | `7bcbaa8e7b69aa04acb9b29ef1779181dd3a825e` |
 | PR #248 head (`fix/free-claim-no-timeout`) | `31ac4edbdbb82f04c8e2f6ea7a6ed726494a199f` | `866f667b839462391f45c980b2264ac6d18ed765` | `b3fdb785078051cdb1f498d883ac92db6adad4c5` |
@@ -52,4 +52,4 @@ To check a row, run `git rev-parse <hash>^{tree}` on the old and the new hash; b
 | `v1.0.22` | `aa9afb751366cce40b2bca5485c626137e9ec61b` | `b91f7c3694f43a71344d3482b73199b1f69ce199` | `bdfe495015c97f0be709fe7a349d6153d09fd507` |
 | `v1.1.1` | `83c36fdd7bc6cf4fdac08b1dfd7c12f83a41fc95` | `d51e3898e53ad41632e9feee0535f670cbb8d4b1` | `3ed57d86da5d5a3fb51f6fbcee3d468448d74423` |
 
-The full map of all 652 commits is in `commit-map.txt` next to this file (old hash, new hash per line).
+The full map of all 654 commits is in `commit-map.txt` next to this file (old hash, new hash per line).
