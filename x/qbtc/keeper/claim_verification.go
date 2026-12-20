@@ -5,6 +5,9 @@ import (
 	"encoding/binary"
 	"encoding/hex"
 
+	errorsmod "cosmossdk.io/errors"
+	"cosmossdk.io/log/v2"
+	storetypes "github.com/cosmos/cosmos-sdk/store/v2/types"
 	sdk "github.com/cosmos/cosmos-sdk/types"
 	sdkerror "github.com/cosmos/cosmos-sdk/types/errors"
 
@@ -12,12 +15,6 @@ import (
 	"github.com/btcq-org/qbtc/x/qbtc/types"
 	"github.com/btcq-org/qbtc/x/qbtc/zk"
 )
-
-// ClaimProofVerifyGas is the gas a claim pays for its PLONK verification when
-// the ante handler has not verified it, as for a claim nested in authz
-// MsgExec. A verification takes about 3 ms; secp256k1's 1,000 gas buys about
-// 50 µs.
-const ClaimProofVerifyGas uint64 = 60_000
 
 // resolvedClaim is what a MsgClaimWithProof is checked against: the Bitcoin
 // address it names and the destination the proof must name.
@@ -38,6 +35,9 @@ type resolvedClaim struct {
 func (k Keeper) resolveClaim(ctx sdk.Context, msg *types.MsgClaimWithProof) (*resolvedClaim, error) {
 	if k.GetConfig(ctx, constants.ClaimWithProofDisabled) > 0 {
 		return nil, sdkerror.ErrInvalidRequest.Wrap("ClaimWithProof feature is disabled")
+	}
+	if err := k.requireUtxoSnapshotLoaded(ctx); err != nil {
+		return nil, err
 	}
 	// BeginBlock loads the verifier, but CheckTx can run before the first
 	// block after a restart.
@@ -150,6 +150,40 @@ func verifyClaimProof(claim *resolvedClaim) error {
 	return nil
 }
 
+// dryRunClaim runs the message handler on a copy of the state and drops the
+// result. It fails if the handler would fail after the ante handler, as for a
+// destination the bank refuses to send to, or a claim that runs out of gas.
+//
+// The handler gets the gas the transaction has left, which is the gas it has
+// in a block: ClaimProofDecorator is the last ante decorator and the post
+// handler charges nothing. CheckTx has also read PendingClaimAddresses, so
+// it leaves the handler slightly less gas than a block does. The gas is
+// metered separately and not charged to the transaction, whose limit pays for
+// one execution. The copy logs nothing, so a dry run does not log a claim.
+func (k *Keeper) dryRunClaim(ctx sdk.Context, claim *resolvedClaim, msg *types.MsgClaimWithProof) (err error) {
+	dryCtx, _ := ctx.CacheContext()
+	gasLeft := ctx.GasMeter().GasRemaining()
+	dryCtx = withVerifiedClaim(dryCtx, claim).
+		WithGasMeter(storetypes.NewGasMeter(gasLeft)).
+		WithLogger(log.NewNopLogger())
+	defer func() {
+		r := recover()
+		if r == nil {
+			return
+		}
+		oog, ok := r.(storetypes.ErrorOutOfGas)
+		if !ok {
+			panic(r)
+		}
+		err = sdkerror.ErrOutOfGas.Wrapf("the claim would fail in its block: out of gas in location: %s; the handler has %d gas left",
+			oog.Descriptor, gasLeft)
+	}()
+	if _, err := NewMsgServerImpl(k).ClaimWithProof(dryCtx, msg); err != nil {
+		return errorsmod.Wrap(err, "the claim would fail in its block")
+	}
+	return nil
+}
+
 // verifiedClaimKey is the context key under which the ante handler records the
 // claim whose proof it verified.
 type verifiedClaimKey struct{}
@@ -203,6 +237,15 @@ func (c *resolvedClaim) digest() [sha256.Size]byte {
 //     input of the verification is in the transaction, the Bitcoin address
 //     included, or fixed for the chain (the chain ID and the verifying key).
 //
+// CheckTx and ReCheckTx also run the message handler on a copy of the state,
+// with the gas the transaction has left (dryRunClaim). A claim can pass every
+// check above and still fail in the message handler, as one whose destination
+// the bank refuses to send to, or one that runs out of gas. In a block it
+// would pay nothing, leave its UTXOs unclaimed and be valid again for the
+// next block, so it is kept out of the mempool. FinalizeBlock does not repeat
+// the dry run: the message handler runs right after it. This decorator must
+// be the last one, so the dry run sees the gas the handler will have.
+//
 // The mempool holds one free claim per Bitcoin address, the address its proof
 // covers. Copies of one valid claim sent under different broadcaster keys
 // would all pass, but only the first can succeed, and the rest would fill
@@ -221,8 +264,25 @@ func (c *resolvedClaim) digest() [sha256.Size]byte {
 // first, that node rejects the full claim until the copy is in a block, and
 // the owner has to send it again after that block for the remaining UTXOs.
 //
-// A claim nested in authz MsgExec does not reach this decorator; the message
-// handler verifies it and charges ClaimProofVerifyGas.
+// CheckTx and ReCheckTx turn away any transaction, a free claim or not, with
+// more claim messages than MaxClaimsPerBlock, counting those nested in authz
+// MsgExec. Such a transaction can never be in a block: PrepareProposal leaves
+// it out, so it never pays its fee, keeps its sequence, and stays in the
+// mempool. CometBFT selects the mempool's transactions by gas before the
+// application filters them, so one declaring the block's max_gas would leave
+// every proposal empty. ReCheckTx also evicts one past a cap that governance
+// lowered.
+//
+// A claim is accepted only as the single message of a free claim transaction.
+// The decorator rejects, in every mode, a transaction that carries a claim
+// together with other messages or nested in authz MsgExec, and the message
+// handler rejects a claim this decorator did not verify, such as one in a
+// governance proposal. So a claim admitted through CheckTx is the only
+// message of its transaction and has a valid proof for a distinct Bitcoin
+// address, and every claim in a block costs at most the one verification run
+// here. A proposer can still include a claim that never passed CheckTx:
+// ProcessProposal counts it against MaxClaimsPerBlock, and FinalizeBlock runs
+// this decorator, which verifies its proof and rejects it.
 type ClaimProofDecorator struct {
 	k *Keeper
 }
@@ -232,21 +292,26 @@ func NewClaimProofDecorator(k *Keeper) ClaimProofDecorator {
 }
 
 func (d ClaimProofDecorator) AnteHandle(ctx sdk.Context, tx sdk.Tx, simulate bool, next sdk.AnteHandler) (sdk.Context, error) {
-	if !types.IsClaimOnlyTx(tx) {
+	msgs := tx.GetMsgs()
+	claims := types.CountClaimMsgs(msgs)
+	if claims == 0 {
 		return next(ctx, tx, simulate)
 	}
-	// FreeClaimDecorator allows exactly one message in a free claim tx.
-	msgs := tx.GetMsgs()
-	if len(msgs) != 1 {
-		return ctx, sdkerror.ErrInvalidRequest.Wrap("free-claim tx must contain exactly one MsgClaimWithProof")
+	// IsCheckTx is true in CheckTx and ReCheckTx, never in FinalizeBlock.
+	if ctx.IsCheckTx() {
+		if maxClaims := d.k.GetConfig(ctx, constants.MaxClaimsPerBlock); int64(claims) > maxClaims {
+			return ctx, sdkerror.ErrInvalidRequest.Wrapf("transaction has %d claim messages, more than the %d a block takes", claims, maxClaims)
+		}
 	}
-	msg := msgs[0].(*types.MsgClaimWithProof)
+	msg, ok := msgs[0].(*types.MsgClaimWithProof)
+	if len(msgs) != 1 || !ok {
+		return ctx, sdkerror.ErrInvalidRequest.Wrap("a MsgClaimWithProof must be the only message of its transaction, not sent with other messages or nested in another message")
+	}
 
 	claim, err := d.k.resolveClaim(ctx, msg)
 	if err != nil {
 		return ctx, err
 	}
-	// IsCheckTx is true in CheckTx and ReCheckTx, never in FinalizeBlock.
 	mempool := ctx.IsCheckTx() && !simulate
 	if mempool {
 		pending, err := d.k.PendingClaimAddresses.Has(ctx, claim.btcAddress)
@@ -264,6 +329,9 @@ func (d ClaimProofDecorator) AnteHandle(ctx sdk.Context, tx sdk.Tx, simulate boo
 		ctx = withVerifiedClaim(ctx, claim)
 	}
 	if mempool {
+		if err := d.k.dryRunClaim(ctx, claim, msg); err != nil {
+			return ctx, err
+		}
 		if err := d.k.PendingClaimAddresses.Set(ctx, claim.btcAddress); err != nil {
 			return ctx, err
 		}

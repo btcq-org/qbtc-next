@@ -44,6 +44,9 @@ func NewAnteHandler(options HandlerOptions) (sdk.AnteHandler, error) {
 		btcreader.NewFreeClaimDecorator(),
 		ante.NewExtensionOptionsDecorator(options.ExtensionOptionChecker),
 		ante.NewValidateBasicDecorator(),
+		// the validator key policy: no update of validator.pub_key_types
+		// other than ["ml_dsa_65"], see validatorKeyTypesDecorator
+		validatorKeyTypesDecorator{},
 		ante.NewTxTimeoutHeightDecorator(),
 		ante.NewValidateMemoDecorator(options.AccountKeeper),
 		ante.NewConsumeGasForTxSizeDecorator(options.AccountKeeper),
@@ -60,7 +63,9 @@ func NewAnteHandler(options HandlerOptions) (sdk.AnteHandler, error) {
 		ante.NewSigVerificationDecorator(options.AccountKeeper, options.SignModeHandler),
 		ante.NewIncrementSequenceDecorator(options.AccountKeeper),
 		// verifies a free claim's proof, after its signature: an invalid
-		// claim never enters the mempool, and its ante writes roll back
+		// claim never enters the mempool, and its ante writes roll back.
+		// It must stay last: its mempool dry run gives the message handler
+		// the gas the transaction has left at this point.
 		keeper.NewClaimProofDecorator(options.QbtcKeeper),
 	}
 
