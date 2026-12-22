@@ -4,24 +4,44 @@ The history of `btcq-org/qbtc` was rewritten to change commit metadata only (aut
 
 To check a row, run `git rev-parse <hash>^{tree}` on the old and the new hash; both print the tree hash in the last column.
 
-## Audited commit and fix pull requests
+## Audited commit, current main and merged fix pull requests
 
 | Commit | Old hash | New hash | Tree |
 |---|---|---|---|
-| Audited commit (main) | `2c5593dac3d3ff6c0d76647caff30858a5a7b158` | `c211f961ea660c6958b177682d65a5e2bd9aaf15` | `2a0aed1c559024fa52a8b7ba9eba33ddbc12c211` |
-| PR #236 head (`fix/claim-dry-run`) | `35aa291e4dcd67e6cd7da8f9865d935e95382e03` | `3737806402d60bcba34f74e351e4cb32b8318e62` | `ad2ab99b5bc529229b8bb9b0645c5e52f6eea408` |
-| PR #237 head (`fix/validate-genesis-at-init`) | `53d4568eca29a3c7cfbd0c9beeaa9bf957d0b973` | `afaa17c7d150e6cae41e6700b73b746f6751575d` | `3e625dfc18c8cdb5b2b54966408caca83991f90b` |
-| PR #238 head (`fix/module-accounts-at-genesis`) | `a56a08abe46a56e0f2bc783f483c34eea2bcf0ef` | `a448d0355c5c5c4d883da44c1c0ecddaac9a605d` | `ba82f80e38ff967e85b3fbf5d22ccace9b4a359a` |
-| PR #239 head (`fix/free-claim-fee-fields`) | `d29bac079574a2e850862b889f4365da6cdebc08` | `e4658b1ee9703df8e5d610dc26d86ec1532236b2` | `e9fb3a79387f9b9cf7e55b2ebef4729742478467` |
-| PR #240 head (`fix/nested-claims`) | `57ecaec131ddc5a01a44c9a9e7a3d6d9d9e4d6ef` | `daa4cfe97bc1151c7052291ac26155eb08298764` | `88e32d44955bf3607afa966a7e13af0f906c1594` |
-| PR #241 head (`fix/memo-claim-sighash`) | `b5aca92dd2e4b6de6a897e605ccebccc74c7ba48` | `f9e9be28e887268a3f7ee67404902e0469853a51` | `2e8f558074d5644c992f8cf55c4b60086fbf9cd5` |
-| PR #242 head (`fix/canonical-utxo-txids`) | `4b4da36a8efbe8e1d36598847aaa3543e1148daa` | `f2d0da047c179b0353e2ca52ee01ff5038a48cd4` | `86bdf4cedf37afcf991a94abf33de854a2c80287` |
-| PR #243 head (`fix/enabled-sign-modes`) | `46d0d25ba154b8a527f65eac78e85485ee772852` | `7cc2c2c4720b115e4ca1e900754f7ebaaa76f123` | `6649dfea2ccde64a145792bb2da6ad5164615c8c` |
-| PR #244 head (`fix/claim-event-broadcaster`) | `ef52ec800aabf1f706bb2cb5a911888d3fd0aa8f` | `b63d1db73367d09928f054000ea6a319f9476ff0` | `edce728684f17bb9ba69dc4bb300ede3c48a2261` |
-| PR #245 head (`fix/genesis-utxos-or-snapshot`) | `e557a390bd32b745669169e959be82f57aa877ba` | `49e5b588904023f3db80b595567247ea78d9db9b` | `38291611e7e17caa8a8973019553ce9771935de9` |
-| PR #246 head (`fix/validator-key-types-guard`) | `7f7bb4436f27683a6497b676ad39cabe731a2ea5` | `3572f277fd5f01ea46c90c98bdb54c3d284f32ed` | `105cc61f1d4d94696abfc42c58bc036827bc5ea7` |
-| PR #247 head (`fix/cli-ml-dsa-keys-only`) | `237a3994c5da989beaeea760b773efefbf22b5ea` | `93c0288a984cdd889d33f3567048b53fdb3e9738` | `7bcbaa8e7b69aa04acb9b29ef1779181dd3a825e` |
-| PR #248 head (`fix/free-claim-no-timeout`) | `31ac4edbdbb82f04c8e2f6ea7a6ed726494a199f` | `866f667b839462391f45c980b2264ac6d18ed765` | `b3fdb785078051cdb1f498d883ac92db6adad4c5` |
+| Audited commit | `2c5593dac3d3ff6c0d76647caff30858a5a7b158` | `c211f961ea660c6958b177682d65a5e2bd9aaf15` | `2a0aed1c559024fa52a8b7ba9eba33ddbc12c211` |
+| Current `main` | `66e249a951f83bf4342d48bdd7b6afb3ac1a49b1` | `c9c44d8f708d935b74ee2b83ee639b980f0d60f3` | `ae4c8a24a7e9d716fa5418870d5b56c4090db187` |
+| PR #236 final head | `a6d60b0262a0f462a3964f5dbfd8a022cede93b5` | `b2a466b37fdc4219af112188fa521a1194e45c64` | `257152d481bbc7355cdcc3d75864639868334270` |
+| PR #236 merge commit | `88f8c76f3b1525364d1fe6a12569b6e035b451a5` | `822943aae48debbdf12ec95dd26ab03f6daaf00c` | `257152d481bbc7355cdcc3d75864639868334270` |
+| PR #237 final head | `11cfaf3e4de0d56ebacd63935e99ad24e9e4cad4` | `1d62dcf795693c8608364be537c3c66d29af78f7` | `3b2606799380b68d177e93570e34b7032eb2d2d1` |
+| PR #237 merge commit | `69d63201f3579189e942c5b6ef446e6e81e3bf48` | `f568037c599bc6fab4bddc276c5d9f180de18608` | `3b2606799380b68d177e93570e34b7032eb2d2d1` |
+| PR #238 final head | `a4740451ca44b1bb18d2a68a3a71e776e1a0deb0` | `8e5ef1cde9763a6f44c3cca8ba625d5c038389ee` | `04bb98975929a4ac39445a04a6b68c99320c7789` |
+| PR #238 merge commit | `bb8d88a40cf1865c995bdfdb4946c51ed0edc506` | `38a71f7efe428a536de06ae48bd237a56b4b826e` | `04bb98975929a4ac39445a04a6b68c99320c7789` |
+| PR #239 final head | `bfdf6611d9e64b8a3881198b5763234f9df52e8a` | `1539c91a9575de297f128c9817b701037a142c4b` | `5be641002b90b3edac86339346259f2add8e4183` |
+| PR #239 merge commit | `2cb2c507dff7c702a51fc5168bff53924067bb89` | `e272c05bd3fa73579e33843cca280f0890d493df` | `5be641002b90b3edac86339346259f2add8e4183` |
+| PR #240 final head | `fa9b7f0586c5f52891461fa59f499ed0c8183f02` | `9debc2b5d67274ecde09fb51e446cf5422a5bbdb` | `68e187e260313a10827341d80c98714327721e07` |
+| PR #240 merge commit | `37f928ebcd0880f029aa1100c168a283342c3e86` | `b1c2d821deb2dd6b3709cbe4c7ca6721f0edc80c` | `68e187e260313a10827341d80c98714327721e07` |
+| PR #241 final head | `970a3aa841e98b8d5ca279d943316dd6b2669838` | `02f91fa54ba78d1e413c2cd5d8a188a15d312d0a` | `e52e56b6b657b58c86ba2b50a5ed777ccec5eaa8` |
+| PR #241 merge commit | `b54e07e3c4dffd76b567750cdcd0159053dd0915` | `ded6fa8282ef9ab07c57f97ae0c4200ce6a1e822` | `e52e56b6b657b58c86ba2b50a5ed777ccec5eaa8` |
+| PR #242 final head | `d694bca58e12e8bae765d279100a05c64f5186fd` | `db615a44677694d50c9959cd9c3bb51e961d4bdf` | `94f56047503c6db0e47624f2b4156ac9d063b8c6` |
+| PR #242 merge commit | `36b9efafe8a5be91dc3d9d67aadbf633522e4dc6` | `7e842989b7689230d33ee57bade062cab94eb92a` | `94f56047503c6db0e47624f2b4156ac9d063b8c6` |
+| PR #243 final head | `46d0d25ba154b8a527f65eac78e85485ee772852` | `7cc2c2c4720b115e4ca1e900754f7ebaaa76f123` | `6649dfea2ccde64a145792bb2da6ad5164615c8c` |
+| PR #243 merge commit | `c4bef5ce30447b9931fe2181c8d17735c4b56a19` | `281b94a36ccb534402edef36ef99a696cfddf3e9` | `6649dfea2ccde64a145792bb2da6ad5164615c8c` |
+| PR #244 final head | `57b9df71b99e139175baf51ce054f117f598ab6d` | `b7a97b53c06dbaf98253041d7d47d90d6982d9e5` | `635cc6bb6845a7199edc37e07c98d4d90dc01bd8` |
+| PR #244 merge commit | `44fe885d9ae21c835ab9b6865f1cebe14f6280cc` | `d64b36cd774509b790ca0e46127c6c926bd75805` | `635cc6bb6845a7199edc37e07c98d4d90dc01bd8` |
+| PR #245 final head | `e3a3872cd8086a2638439aad298845c6a3e426ad` | `118838a61fd6149f3e5c81d94c1b4e877b0476a4` | `ed6984c7c4c92fc74f53052e519d125971578daa` |
+| PR #245 merge commit | `56f31360f67c9d0c97281ab0151294cf70f7e86e` | `ce866def4a5ae7f6b472c24633f23d3e3115127a` | `ed6984c7c4c92fc74f53052e519d125971578daa` |
+| PR #246 final head | `a7763ee0026b96fa7d3c05246ae608f52b91c432` | `98a0d6be21b4c578fd5ef7a6e9620e5919c76421` | `05f347424feee524523be04a41bc2b80983c2457` |
+| PR #246 merge commit | `513deb525ab04641898cf6d2bf2947b7467fdb56` | `44c8c1a620bc942eb0d2aa5f8f98a236800f54ee` | `05f347424feee524523be04a41bc2b80983c2457` |
+| PR #247 final head | `0b90f8ac3b111c557f9a7a7cfb440ee70e2fb6e1` | `6a3c3d82721f5b0990bec3cc1d2c911e71d10335` | `331ffa75827b619f5448465e85124c420b25834b` |
+| PR #247 merge commit | `d36d14d7d04f03a6794139c0c02240c45987a929` | `956eb9b0dc329afe8a0d964ce233ef79e58431fe` | `331ffa75827b619f5448465e85124c420b25834b` |
+| PR #248 final head | `3ff8a154a12829fa66173cd2cbe2c53158d0c712` | `2bc935876ce0ba71b5c57104f6df2c7768f11193` | `1204ec8b7b31ccc1e532e088f8cfa0e9175db9bc` |
+| PR #248 merge commit | `a03e4bde8f756062d208a5717f08122910995002` | `96bff20a954da826061a08e70fdada989a0df4d8` | `1204ec8b7b31ccc1e532e088f8cfa0e9175db9bc` |
+| PR #249 final head | `d912b3795842f558f6be3dca4d64d3bcf17533b0` | `fec1b95ed765fa371720957d86f387086af96c52` | `f21cbbe1a8520959ea984547867487e176515a71` |
+| PR #249 merge commit | `9e8bd95a7b715ad8a51dda0ef77588d056bc735f` | `dfb5143bf50fcc6411bf10834f388ca4a81fc838` | `f21cbbe1a8520959ea984547867487e176515a71` |
+| PR #250 final head | `1bef214715ca0b898b1e0088f534ea3133056b32` | `c5f44d5342338a63658e4a8f1219b25484881ae1` | `ccf6a2a8c6aff6e0f9837479c74f3078fde388ea` |
+| PR #250 merge commit | `ebcb246ba5b7cc2739ae2e64de6821f0881e8af0` | `e3be38ed262513e087fef624843bccee051f89a7` | `ccf6a2a8c6aff6e0f9837479c74f3078fde388ea` |
+| PR #251 final head | `aed4e24cec04736d4b544c5c430979a9e16fbd5f` | `64bb11c5f220b0407978964c1b54a062afe57cb1` | `ae4c8a24a7e9d716fa5418870d5b56c4090db187` |
+| PR #251 merge commit | `66e249a951f83bf4342d48bdd7b6afb3ac1a49b1` | `c9c44d8f708d935b74ee2b83ee639b980f0d60f3` | `ae4c8a24a7e9d716fa5418870d5b56c4090db187` |
 
 ## Release tags
 
@@ -52,4 +72,4 @@ To check a row, run `git rev-parse <hash>^{tree}` on the old and the new hash; b
 | `v1.0.22` | `aa9afb751366cce40b2bca5485c626137e9ec61b` | `b91f7c3694f43a71344d3482b73199b1f69ce199` | `bdfe495015c97f0be709fe7a349d6153d09fd507` |
 | `v1.1.1` | `83c36fdd7bc6cf4fdac08b1dfd7c12f83a41fc95` | `d51e3898e53ad41632e9feee0535f670cbb8d4b1` | `3ed57d86da5d5a3fb51f6fbcee3d468448d74423` |
 
-The full map of all 654 commits is in `commit-map.txt` next to this file (old hash, new hash per line).
+The full map of all 697 commits is in `commit-map.txt` next to this file (old hash, new hash per line).
